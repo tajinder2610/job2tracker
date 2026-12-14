@@ -1,0 +1,22 @@
+import { HttpError } from './error.js';
+
+const text = (v) => (typeof v === 'string' ? v.trim() : '');
+const check = (fields, next) =>
+  Object.keys(fields).length ? next(new HttpError(400, 'Validation failed', fields)) : next();
+
+function credentials(body, fields) {
+  if (!/^\S+@\S+\.\S+$/.test(text(body.email))) fields.email = 'Enter a valid email';
+  if (typeof body.password !== 'string' || body.password.length < 8) fields.password = 'At least 8 characters';
+}
+export function validateSignup(req, res, next) {
+  const body = req.body ?? {};
+  const fields = {};
+  if (!text(body.name)) fields.name = 'Name is required';
+  credentials(body, fields);
+  check(fields, next);
+}
+export function validateLogin(req, res, next) {
+  const fields = {};
+  credentials(req.body ?? {}, fields);
+  check(fields, next);
+}
