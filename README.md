@@ -14,7 +14,7 @@ Demo login: `demo@example.com` / `demo1234`
 ## Deployment
 
 - Render: create a Node web service with root directory `server`, build command `npm install`, and start command `npm start`. Set `MONGODB_URI` and `JWT_SECRET`. Set `CORS_ORIGINS` to the Vercel frontend URL after deployment.
-- Vercel: import the repository and set root directory `client`, framework preset `Vite`, and environment variable `VITE_API_URL` to the Render service URL (for example, `https://your-service.onrender.com`).
+- Vercel: import the repository and set root directory `client`, framework preset `Vite`, and environment variable `VITE_API_URL` to the Render service URL (for example, `https://your-service.onrender.com`). The [client/vercel.json](client/vercel.json) file provides the SPA rewrite.
 
 ## API (all /applications routes need `Authorization: Bearer <token>`)
 | Method | Route | Purpose |
