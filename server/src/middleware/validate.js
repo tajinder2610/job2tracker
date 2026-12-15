@@ -1,4 +1,5 @@
 import { HttpError } from './error.js';
+import { STATUSES } from '../models/Application.js';
 
 const text = (v) => (typeof v === 'string' ? v.trim() : '');
 const check = (fields, next) =>
@@ -18,5 +19,17 @@ export function validateSignup(req, res, next) {
 export function validateLogin(req, res, next) {
   const fields = {};
   credentials(req.body ?? {}, fields);
+  check(fields, next);
+}
+
+export function validateApplication(req, res, next) {
+  const body = req.body ?? {};
+  const fields = {};
+  for (const key of ['company', 'role']) {
+    if (!text(body[key]) || text(body[key]).length > 100) fields[key] = 'Required, up to 100 characters';
+  }
+  if (!STATUSES.includes(body.status)) fields.status = 'Choose a valid status';
+  if (!text(body.appliedDate) || isNaN(Date.parse(body.appliedDate))) fields.appliedDate = 'Enter a valid date';
+  if (body.notes != null && (typeof body.notes !== 'string' || body.notes.length > 1000)) fields.notes = 'Up to 1000 characters';
   check(fields, next);
 }
