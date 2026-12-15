@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f8; color: #1c2430; }
+nav { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem; background: #fff; border-bottom: 1px solid #dde2e8; }
+main { max-width: 960px; margin: 0 auto; padding: 1rem; }
+a { color: #1d4ed8; margin-right: .75rem; }
+button, .button { display: inline-block; padding: .55rem 1rem; border: 0; border-radius: 6px; background: #1d4ed8; color: #fff; cursor: pointer; text-decoration: none; }
+button:disabled { opacity: .6; }
+.card { background: #fff; border: 1px solid #dde2e8; border-radius: 10px; padding: 1rem; overflow-wrap: anywhere; }
+form.card { max-width: 440px; margin: 0 auto; }
+label { display: block; margin-bottom: .75rem; text-transform: capitalize; }
+input, select, textarea { display: block; width: 100%; padding: .55rem; margin-top: .25rem; font: inherit; border: 1px solid #c5ccd6; border-radius: 6px; }
+.error { color: #b91c1c; }
+.list, .stats { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.stats li { padding: .75rem; border-radius: 8px; }
+.badge { padding: .2rem .6rem; border-radius: 99px; font-size: .8rem; }
+.Applied { background: #dbeafe; } .Interview { background: #fef3c7; }
+.Offer { background: #dcfce7; } .Rejected { background: #fee2e2; }
+
+.list { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.stats { grid-template-columns: repeat(4, 1fr); }
+.filters { display: flex; gap: .75rem; margin-top: 1rem; }
+@media (max-width: 600px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .filters { flex-direction: column; }
+  nav { flex-wrap: wrap; }
+}
