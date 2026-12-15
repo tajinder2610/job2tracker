@@ -12,7 +12,8 @@ app.use((req, res, next) => {
     .filter(Boolean);
   const origin = req.headers.origin;
 
-  if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+  const isVercelOrigin = origin?.endsWith('.vercel.app');
+  if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin) || isVercelOrigin) {
     res.setHeader('Access-Control-Allow-Origin', origin || '*');
     res.setHeader('Vary', 'Origin');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
