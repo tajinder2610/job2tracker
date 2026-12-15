@@ -1,8 +1,9 @@
 export async function api(path, { method = 'GET', body } = {}) {
   const token = localStorage.getItem('token');
+  const apiBaseUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
   let res;
   try {
-    res = await fetch(`/api${path}`, {
+    res = await fetch(`${apiBaseUrl}/api${path}`, {
       method,
       headers: {
         ...(body && { 'Content-Type': 'application/json' }),
