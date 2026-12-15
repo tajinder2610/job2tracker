@@ -5,7 +5,7 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   return (
     <nav>
-      <Link to="/"><strong>Job Tracker</strong></Link>
+      <Link className="brand" to="/"><strong>Job2Tracker</strong></Link>
       {user ? (
         <span>{user.name} <button onClick={logout}>Log out</button></span>
       ) : (
