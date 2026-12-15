@@ -22,6 +22,10 @@ app.use((req, res, next) => {
   if (req.method === 'OPTIONS') return res.sendStatus(204);
   next();
 });
+app.get('/', (req, res) => res.json({
+  name: 'Job2Tracker API',
+  health: '/api/health',
+}));
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 app.use('/api/auth', auth);
 app.use('/api/applications', applications);

@@ -19,6 +19,7 @@ Demo login: `demo@example.com` / `demo1234`
 ## API (all /applications routes need `Authorization: Bearer <token>`)
 | Method | Route | Purpose |
 |---|---|---|
+| GET | / | API service information |
 | GET | /api/health | Health check |
 | POST | /api/auth/signup | Create account |
 | POST | /api/auth/login | Get a JWT |
