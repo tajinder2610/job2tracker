@@ -1,6 +1,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f8; color: #1c2430; }
 nav { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem; background: #fff; border-bottom: 1px solid #dde2e8; }
+nav a { text-decoration: none; }
 .brand { text-decoration: none; }
 main { max-width: 960px; margin: 0 auto; padding: 1rem; }
 a { color: #1d4ed8; margin-right: .75rem; }
