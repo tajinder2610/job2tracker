@@ -14,6 +14,10 @@ export async function api(path, { method = 'GET', body } = {}) {
     throw new Error('Cannot reach the server');
   }
   const data = res.status === 204 ? null : await res.json().catch(() => null);
+  if (res.status === 401 && token) {
+    localStorage.removeItem('token');
+    window.location.assign('/login');
+  }
   if (!res.ok) throw Object.assign(new Error(data?.message || 'Request failed'), { fields: data?.fields });
   return data;
 }
