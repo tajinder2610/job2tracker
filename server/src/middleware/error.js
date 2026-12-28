@@ -10,6 +10,10 @@ export const notFound = (req, res, next) => next(new HttpError(404, 'Route not f
 export function errorHandler(err, req, res, next) {
   let status = err.status || 500;
   let message = err.message;
+  if (err instanceof SyntaxError || err.type === 'entity.parse.failed') {
+    status = 400;
+    message = 'Invalid JSON';
+  }
   if (err.name === 'CastError') { status = 404; message = 'Not found'; }
   if (err.code === 11000) { status = 409; message = 'Email already registered'; }
   if (status === 500) { console.error(err); message = 'Something went wrong'; }
